@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - Juan Manuel Choque Poma | Desarrollador Web Junior</title>
+  <!-- Fuente moderna Inter desde Google Fonts (con respaldo nativo del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y RESET BASE
+       ========================================================================== */
+    :root {
+      --primary: #0f4c5c;        /* Azul petróleo profesional */
+      --primary-light: #e6f0f2;  /* Tinte suave para etiquetas y acentos */
+      --text-dark: #1e293b;      /* Gris pizarra muy oscuro para títulos */
+      --text-body: #334155;      /* Gris neutro legible para párrafos */
+      --text-muted: #64748b;     /* Gris secundario para metadatos */
+      --bg-page: #f1f5f9;        /* Fondo exterior en pantalla */
+      --bg-sheet: #ffffff;       /* Fondo de la hoja del CV */
+      --bg-sidebar: #f8fafc;     /* Fondo sutil de la columna lateral */
+      --border-color: #e2e8f0;   /* Líneas divisorias limpias */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 2rem 1rem;
+    }
+
+    /* ==========================================================================
+       2. CONTENEDOR PRINCIPAL (HOJA DE CURRÍCULUM)
+       ========================================================================== */
+    .cv-container {
+      max-width: 860px; /* Proporción óptima Carta / A4 */
+      margin: 0 auto;
+      background-color: var(--bg-sheet);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      border-top: 6px solid var(--primary);
+    }
+
+    /* ==========================================================================
+       3. CABECERA (HEADER)
+       ========================================================================== */
+    .cv-header {
+      padding: 2.25rem 2.5rem 1.75rem;
+      border-bottom: 1px solid var(--border-color);
+      background-color: var(--bg-sheet);
+    }
+
+    .cv-name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+
+    .cv-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    /* ==========================================================================
+       4. ESTRUCTURA DE DOS COLUMNAS
+       ========================================================================== */
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 275px 1fr;
+    }
+
+    /* Columna Lateral (Izquierda) */
+    .cv-sidebar {
+      background-color: var(--bg-sidebar);
+      padding: 1.75rem 1.5rem 2.25rem 2rem;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 1.65rem;
+    }
+
+    /* Columna Principal (Derecha) */
+    .cv-main {
+      padding: 1.75rem 2.5rem 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* ==========================================================================
+       5. TIPOGRAFÍA DE SECCIONES Y COMPONENTES
+       ========================================================================== */
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1.5px solid var(--border-color);
+    }
+
+    /* Lista de Contacto */
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      color: var(--text-body);
+      word-break: break-word;
+    }
+
+    .contact-item svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--primary);
+    }
+
+    .contact-item a {
+      color: var(--text-body);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .contact-item a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Grupos de Habilidades */
+    .skill-group {
+      margin-bottom: 1rem;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-category {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .skill-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    /* Lista de Habilidades Blandas */
+    .soft-skills-list {
+      list-style: none;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .soft-skills-list li {
+      position: relative;
+      padding-left: 0.9rem;
+    }
+
+    .soft-skills-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Perfil Profesional */
+    .profile-text {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      text-align: left;
+    }
+
+    /* Proyectos Destacados */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .project-item {
+      position: relative;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .project-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .project-tech {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      background-color: var(--primary-light);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .project-desc {
+      font-size: 0.89rem;
+      color: var(--text-body);
+    }
+
+    /* Formación Académica */
+    .edu-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .edu-degree {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .edu-institution {
+      font-size: 0.89rem;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+
+    .edu-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. BOTÓN FLOTANTE DE IMPRESIÓN / PDF
+       ========================================================================== */
+    .print-btn {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 0.75rem 1.35rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(15, 76, 92, 0.35);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      z-index: 1000;
+    }
+
+    .print-btn:hover {
+      background-color: #0b3945;
+      transform: translateY(-2px);
+    }
+
+    .print-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       7. DISEÑO RESPONSIVO (PANTALLAS PEQUEÑAS / MÓVILES)
+       ========================================================================== */
+    @media (max-width: 768px) {
+      body {
+        padding: 0;
+        background-color: var(--bg-sheet);
+      }
+
+      .cv-container {
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .cv-header {
+        padding: 1.75rem 1.5rem 1.25rem;
+      }
+
+      .cv-name {
+        font-size: 1.65rem;
+      }
+
+      .cv-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cv-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.5rem;
+      }
+
+      .cv-main {
+        padding: 1.5rem;
+      }
+
+      .print-btn {
+        bottom: 1rem;
+        right: 1rem;
+        padding: 0.65rem 1.1rem;
+        font-size: 0.82rem;
+      }
+    }
+
+    /* ==========================================================================
+       8. REGLAS DE IMPRESIÓN (@media print) - AJUSTE ESTRICTO A 1 PÁGINA
+       ========================================================================== */
+    @page {
+      size: letter portrait; /* Compatible con Carta y A4 */
+      margin: 0.4in;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background-color: #ffffff;
+        padding: 0;
+        margin: 0;
+        font-size: 9.5pt;
+        line-height: 1.42;
+      }
+
+      /* Ocultar el botón flotante al imprimir */
+      .print-btn {
+        display: none !important;
+      }
+
+      .cv-container {
+        max-width: 100%;
+        width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        border-top: 4px solid var(--primary);
+      }
+
+      .cv-header {
+        padding: 1.1rem 1.5rem 0.9rem;
+      }
+
+      .cv-name {
+        font-size: 18pt;
+      }
+
+      .cv-title {
+        font-size: 10pt;
+      }
+
+      /* Mantener estructura de dos columnas en papel */
+      .cv-grid {
+        grid-template-columns: 230px 1fr;
+      }
+
+      .cv-sidebar {
+        padding: 1.1rem 1.1rem 1.25rem 1.25rem;
+        gap: 1.1rem;
+      }
+
+      .cv-main {
+        padding: 1.1rem 1.5rem 1.25rem 1.25rem;
+        gap: 1.15rem;
+      }
+
+      .section-title {
+        margin-bottom: 0.55rem;
+        padding-bottom: 0.25rem;
+      }
+
+      .project-list {
+        gap: 0.85rem;
+      }
+
+      .skill-group {
+        margin-bottom: 0.65rem;
+      }
+
+      .contact-list,
+      .soft-skills-list {
+        gap: 0.35rem;
+      }
+
+      /* Evitar saltos de página internos */
+      .project-item,
+      .edu-item,
+      .skill-group {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botón flotante visible únicamente en pantalla -->
+  <button class="print-btn" onclick="window.print()" title="Guardar como PDF o Imprimir">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 6 2 18 2 18 9"></polyline>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+      <rect x="6" y="14" width="12" height="8"></rect>
+    </svg>
+    Descargar / Imprimir PDF
+  </button>
+
+  <!-- Hoja del Currículum -->
+  <main class="cv-container">
+    
+    <!-- Encabezado Principal -->
+    <header class="cv-header">
+      <h1 class="cv-name">Juan Manuel Choque Poma</h1>
+      <p class="cv-title">Desarrollador Web Junior &nbsp;|&nbsp; Bachillerato Técnico Humanístico en Sistemas Informáticos</p>
+    </header>
+
+    <!-- Cuerpo en Dos Columnas -->
+    <div class="cv-grid">
+      
+      <!-- COLUMNA LATERAL: Contacto y Habilidades -->
+      <aside class="cv-sidebar">
+        
+        <!-- Datos de Contacto -->
+        <section>
+          <h2 class="section-title">Contacto</h2>
+          <ul class="contact-list">
+            <li class="contact-item">
+              <!-- Icono Ubicación -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>El Alto, La Paz, Bolivia</span>
+            </li>
+            <li class="contact-item">
+              <!-- Icono Teléfono -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <a href="tel:+59171920372">+591 71920372</a>
+            </li>
+            <li class="contact-item">
+              <!-- Icono Correo -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <a href="mailto:JuanChoque@gmail.com">JuanChoque@gmail.com</a>
+            </li>
+            <li class="contact-item">
+              <!-- Icono GitHub / Portafolio -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com/juanchoque</a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Habilidades Técnicas -->
+        <section>
+          <h2 class="section-title">Habilidades Técnicas</h2>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Desarrollo Web</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Bases de Datos Relacionales</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Electrónica e IoT</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">ESP32</span>
+              <span class="skill-tag">Arduino IDE</span>
+              <span class="skill-tag">Sensores</span>
+              <span class="skill-tag">Módulos de Relé</span>
+              <span class="skill-tag">Servidores Web Embebidos</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Diseño y Productividad</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Inkscape</span>
+              <span class="skill-tag">Canva</span>
+              <span class="skill-tag">Microsoft Word</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Habilidades Blandas -->
+        <section>
+          <h2 class="section-title">Competencias</h2>
+          <ul class="soft-skills-list">
+            <li>Trabajo en equipo</li>
+            <li>Resolución de problemas técnicos</li>
+            <li>Aprendizaje autónomo</li>
+            <li>Presentación de proyectos</li>
+          </ul>
+        </section>
+
+      </aside>
+
+      <!-- COLUMNA PRINCIPAL: Perfil, Proyectos y Formación -->
+      <div class="cv-main">
+        
+        <!-- Perfil Profesional -->
+        <section>
+          <h2 class="section-title">Perfil Profesional</h2>
+          <p class="profile-text">
+            Estudiante de Sistemas Informáticos con experiencia práctica en desarrollo web (HTML, CSS, JavaScript y bases de datos relacionales) y automatización con microcontroladores ESP32. Enfocado en crear soluciones funcionales que conectan software y hardware para resolver problemas reales.
+          </p>
+        </section>
+
+        <!-- Proyectos Destacados -->
+        <section>
+          <h2 class="section-title">Proyectos Destacados</h2>
+          <div class="project-list">
+            
+            <article class="project-item">
+              <div class="project-header">
+                <h3 class="project-title">Control de Asistencia por Escáner QR</h3>
+                <span class="project-tech">Web App + Hardware</span>
+              </div>
+              <p class="project-desc">
+                Desarrollo de una plataforma web en tiempo real conectada a un módulo físico de escaneo para automatizar y registrar la asistencia escolar de manera ágil y confiable.
+              </p>
+            </article>
+
+            <article class="project-item">
+              <div class="project-header">
+                <h3 class="project-title">Ecosabores (Proyecto YUNTA)</h3>
+                <span class="project-tech">ESP32 + IoT + Web</span>
+              </div>
+              <p class="project-desc">
+                Creación de un sistema de riego automatizado basado en microcontroladores ESP32 y sensores de humedad del suelo, integrado con una aplicación web para monitoreo y control.
+              </p>
+            </article>
+
+            <article class="project-item">
+              <div class="project-header">
+                <h3 class="project-title">Sistema de Iluminación Controlado por Wi-Fi</h3>
+                <span class="project-tech">ESP32 + Servidor Local</span>
+              </div>
+              <p class="project-desc">
+                Implementación de un sistema domótico para el control remoto de luminarias mediante ESP32, módulos de relé y un servidor web local embebido accesible desde cualquier navegador.
+              </p>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Formación Académica -->
+        <section>
+          <h2 class="section-title">Formación Académica</h2>
+          <div class="edu-item">
+            <h3 class="edu-degree">Bachillerato Técnico Humanístico (BTH) en Sistemas Informáticos</h3>
+            <p class="edu-institution">Unidad Educativa Técnico Humanístico Santiago I</p>
+            <p class="edu-meta">El Alto, Bolivia &nbsp;•&nbsp; En curso</p>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

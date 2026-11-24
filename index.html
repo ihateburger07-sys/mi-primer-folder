@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-palette="marino-oro" data-card-style="archivador">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio Editorial | Jhoel Horacio Romero Suri</title>
+
+  <!-- Tipografías Editoriales Clásicas y Lectura Funcional -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. PALETAS EDITORIALES CLÁSICAS Y VARIABLES CSS
+       ========================================================================== */
+    :root {
+      /* Paleta por defecto: Clásico Marino & Oro */
+      --accent: #1B2A4A;
+      --accent-secondary: #C59B27;
+      --accent-soft: rgba(27, 42, 74, 0.10);
+      --gold-soft: rgba(197, 155, 39, 0.16);
+
+      /* Superficies modo claro (Papel marfil cálido) */
+      --bg-page: #FAF7F2;
+      --bg-surface: #FFFDF9;
+      --bg-subtle: #F2ECE1;
+      --text-primary: #1A1815;
+      --text-secondary: #524B42;
+      --border-color: #D8CEBE;
+      --rule-color: #B8A88A;
+
+      /* Tipografía y espaciado */
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Lora', Georgia, serif;
+      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --card-gap: 1.35rem;
+      --radius: 6px;
+      --shadow-paper: 0 2px 10px rgba(26, 24, 21, 0.06), 0 1px 2px rgba(26, 24, 21, 0.04);
+      --shadow-elevated: 0 12px 32px rgba(26, 24, 21, 0.14);
+    }
+
+    /* Paletas clásicas predefinidas */
+    [data-palette="borgoña-editorial"] {
+      --accent: #7A2021;
+      --accent-secondary: #B8860B;
+      --accent-soft: rgba(122, 32, 33, 0.10);
+    }
+
+    [data-palette="verde-biblioteca"] {
+      --accent: #1E4D3B;
+      --accent-secondary: #C59B27;
+      --accent-soft: rgba(30, 77, 59, 0.11);
+    }
+
+    [data-palette="terracota-crema"] {
+      --accent: #8C3B2B;
+      --accent-secondary: #A67C2E;
+      --accent-soft: rgba(140, 59, 43, 0.11);
+    }
+
+    /* Modo Oscuro: Estudio Nocturno Editorial */
+    [data-theme="dark"] {
+      --bg-page: #141210;
+      --bg-surface: #1C1916;
+      --bg-subtle: #25211D;
+      --text-primary: #F5EFE6;
+      --text-secondary: #B8AEA0;
+      --border-color: #3A332C;
+      --rule-color: #5C5042;
+      --shadow-paper: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="dark"][data-palette="marino-oro"] {
+      --accent: #5B82B8;
+      --accent-secondary: #D4AF37;
+      --accent-soft: rgba(91, 130, 184, 0.16);
+    }
+
+    [data-theme="dark"][data-palette="borgoña-editorial"] {
+      --accent: #C95B5D;
+      --accent-secondary: #D4AF37;
+      --accent-soft: rgba(201, 91, 93, 0.16);
+    }
+
+    [data-theme="dark"][data-palette="verde-biblioteca"] {
+      --accent: #4E9478;
+      --accent-secondary: #D4AF37;
+      --accent-soft: rgba(78, 148, 120, 0.16);
+    }
+
+    [data-theme="dark"][data-palette="terracota-crema"] {
+      --accent: #D1735E;
+      --accent-secondary: #D4AF37;
+      --accent-soft: rgba(209, 115, 94, 0.16);
+    }
+
+    /* ==========================================================================
+       2. RESET Y ESTILOS BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .editorial-heading {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    button, input, select {
+      font-family: var(--font-ui);
+    }
+
+    /* ==========================================================================
+       3. CABECERA EDITORIAL Y BARRA DE CONTROLES
+       ========================================================================== */
+    .masthead {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .masthead-top-rule {
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-secondary) 50%, var(--accent) 100%);
+    }
+
+    .masthead-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .identity-block .kicker {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-secondary);
+      margin-bottom: 0.15rem;
+    }
+
+    .identity-block h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .identity-block .subtitle {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    /* Botones Clásicos */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.88rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFDF9;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: #FFFDF9;
+      background-color: var(--accent);
+    }
+
+    .btn-gold {
+      border-color: var(--accent-secondary);
+      color: var(--text-primary);
+      background-color: var(--gold-soft);
+    }
+
+    .btn-sm {
+      padding: 0.34rem 0.65rem;
+      font-size: 0.76rem;
+    }
+
+    /* ==========================================================================
+       4. CUERPO PRINCIPAL Y SECCIONES REORDENABLES
+       ========================================================================== */
+    .portfolio-main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.75rem 2.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    /* Tarjeta Editorial de Presentación y CV JUAN */
+    .editorial-hero {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.85rem 2rem;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+    }
+
+    .editorial-hero::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--border-color);
+      border-radius: calc(var(--radius) - 2px);
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .hero-content {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+    }
+
+    .hero-copy h2 {
+      font-size: 1.45rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-copy p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-cv-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--rule-color);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      min-width: 255px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .hero-cv-label {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-secondary);
+    }
+
+    .hero-cv-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Encabezado de Sección con Filete Clásico */
+    .section-rule-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-rule-header h2 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .section-rule-header .rule-line {
+      flex: 1;
+      height: 1px;
+      background-color: var(--rule-color);
+    }
+
+    .count-pill {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Barra de Búsqueda y Filtros */
+    .archive-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.4rem;
+      padding: 0.8rem 1rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      min-width: 215px;
+    }
+
+    .search-box:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       5. ESTILOS DE FOLDERS / TARJETAS DE TRABAJO (3 ESTILOS EDITORIALES)
+       ========================================================================== */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: var(--card-gap);
+    }
+
+    .folder-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .folder-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    /* Estilo 1: Archivador con Pestaña */
+    [data-card-style="archivador"] .folder-card {
+      margin-top: 12px;
+      border-top: 3px solid var(--accent);
+      border-top-left-radius: 2px;
+    }
+
+    [data-card-style="archivador"] .folder-card::before {
+      content: "ARCHIVO HTML";
+      position: absolute;
+      top: -19px;
+      left: -1px;
+      background-color: var(--accent);
+      color: #FFFDF9;
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 10px;
+      border-radius: 5px 5px 0 0;
+    }
+
+    /* Estilo 2: Marco Doble Clásico */
+    [data-card-style="marco-doble"] .folder-card {
+      outline: 1px solid var(--rule-color);
+      outline-offset: -5px;
+      padding: 1.35rem;
+    }
+
+    /* Estilo 3: Tarjeta Limpia */
+    [data-card-style="limpia"] .archive-grid {
+      grid-template-columns: 1fr;
+    }
+
+    [data-card-style="limpia"] .folder-card {
+      flex-direction: row;
+      align-items: center;
+      padding: 0.95rem 1.25rem;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .dossier-seal {
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      border: 1px solid var(--rule-color);
+      background-color: var(--bg-subtle);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-doc-name {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .card-doc-name[contenteditable="true"] {
+      outline: 2px solid var(--accent);
+      background-color: var(--bg-subtle);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .card-meta {
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .card-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    [data-card-style="limpia"] .card-footer-actions {
+      border-top: none;
+      padding-top: 0;
+      margin-left: auto;
+    }
+
+    /* ==========================================================================
+       6. VISOR AISLADO (MODAL / IFRAME PARA TRABAJOS Y CV JUAN)
+       ========================================================================== */
+    .reader-modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 18, 16, 0.76);
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      padding: 1.2rem;
+    }
+
+    .reader-modal.open {
+      display: flex;
+    }
+
+    .reader-sheet {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--rule-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-elevated);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .reader-modal.wide .reader-sheet {
+      border-radius: 0;
+    }
+
+    .reader-modal.wide {
+      padding: 0;
+    }
+
+    .reader-bar {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.65rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .reader-bar-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .reader-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background-color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       7. PANEL LATERAL DE PERSONALIZACIÓN EDITORIAL
+       ========================================================================== */
+    .atelier-drawer {
+      position: fixed;
+      top: 0;
+      right: -360px;
+      width: 345px;
+      max-width: 92vw;
+      height: 100vh;
+      background-color: var(--bg-surface);
+      border-left: 1px solid var(--border-color);
+      box-shadow: var(--shadow-elevated);
+      z-index: 90;
+      padding: 1.4rem;
+      overflow-y: auto;
+      transition: right 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .atelier-drawer.open {
+      right: 0;
+    }
+
+    .atelier-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .atelier-field label {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .palette-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .palette-chip {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       8. MODO PRESENTACIÓN / ENFOQUE
+       ========================================================================== */
+    body.focus-mode .masthead,
+    body.focus-mode .editorial-hero,
+    body.focus-mode .archive-controls,
+    body.focus-mode .footer-discreet-zone,
+    body.focus-mode .extra-lab-drawer {
+      display: none !important;
+    }
+
+    .focus-exit-btn {
+      display: none;
+      position: fixed;
+      bottom: 1.15rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background-color: var(--accent);
+      color: #FFFDF9;
+      border: 1px solid var(--accent-secondary);
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    body.focus-mode .focus-exit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ==========================================================================
+       9. ZONA RESERVADA Y APARTADA: LABORATORIO DE BOTONES / FUNCIONES EXTRA
+       ========================================================================== */
+    .footer-discreet-zone {
+      margin-top: auto;
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-color);
+      padding: 1rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .lab-reserved-trigger {
+      background: transparent;
+      border: 1px dashed var(--rule-color);
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 4px;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lab-reserved-trigger:hover {
+      opacity: 1;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .extra-lab-drawer {
+      display: none;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto 2rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--rule-color);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .extra-lab-drawer.open {
+      display: block;
+    }
+
+    .lab-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .custom-actions-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botón flotante para abandonar el Modo Presentación -->
+  <button class="focus-exit-btn" onclick="toggleFocusMode()">
+    ✕ Salir de Modo Presentación
+  </button>
+
+  <!-- CABECERA PRINCIPAL DE JHOEL HORACIO ROMERO SURI -->
+  <header class="masthead">
+    <div class="masthead-top-rule"></div>
+    <div class="masthead-inner">
+      <div class="identity-block">
+        <div class="kicker">Archivo &amp; Portafolio Editorial</div>
+        <h1>Jhoel Horacio Romero Suri</h1>
+        <p class="subtitle">Edición Interactiva &bull; Trabajos HTML y Currículum</p>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" onclick="openCVJuan()">
+          📜 Ver CV JUAN
+        </button>
+        <button class="btn btn-gold" onclick="toggleFocusMode()" title="Ocultar barras y enfocar">
+          ✦ Presentación
+        </button>
+        <button class="btn" onclick="toggleTheme()" id="themeToggleBtn" title="Cambiar Modo Claro / Oscuro">
+          ☀/☾ Modo
+        </button>
+        <button class="btn" onclick="toggleAtelier()">
+          ✎ Estilo y Tema
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL REORDENABLE -->
+  <main class="portfolio-main" id="sectionsStack">
+
+    <!-- BLOQUE 1: PRESENTACIÓN EDITORIAL Y ACCESO A CV JUAN -->
+    <section class="editorial-hero" data-section="presentacion">
+      <div class="hero-content">
+        <div class="hero-copy">
+          <h2>Colección de Trabajos y Documentos</h2>
+          <p>
+            Espacio personal de <strong>Jhoel Horacio Romero Suri</strong> para consultar formularios HTML interactivos, renombrar carpetas en memoria local sin alterar los archivos fuente, incorporar nuevos documentos HTML y revisar <strong>CV JUAN</strong> en un visor dedicado.
+          </p>
+        </div>
+
+        <div class="hero-cv-box">
+          <span class="hero-cv-label">Documento Principal</span>
+          <div class="hero-cv-title">CV JUAN</div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" onclick="openCVJuan()">Abrir Visor</button>
+            <button class="btn btn-sm" onclick="openCVJuan(true)">Pantalla Completa</button>
+            <a href="./CV JUAN.html" target="_blank" class="btn btn-sm">Enlace Directo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: FOLDER DE TRABAJOS HTML -->
+    <section data-section="trabajos">
+      <div class="section-rule-header">
+        <h2>Carpeta de Trabajos HTML</h2>
+        <div class="rule-line"></div>
+        <span class="count-pill" id="itemsCount">0</span>
+      </div>
+
+      <div class="archive-controls">
+        <div class="filter-group">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="Buscar trabajo o documento..."
+            oninput="renderArchive()"
+          />
+          <select id="typeFilter" class="btn btn-sm" onchange="renderArchive()">
+            <option value="all">Todos los trabajos</option>
+            <option value="base">Incluidos (formulario / formulario 2)</option>
+            <option value="agregado">Agregados por Jhoel</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="btn btn-sm btn-primary" style="cursor:pointer;">
+            + Seleccionar Archivo .HTML
+            <input type="file" id="htmlUploadInput" accept=".html,.htm" multiple hidden onchange="handleHtmlFiles(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Barra opcional para botones creados en el laboratorio apartado -->
+      <div id="pinnedCustomBar" class="custom-actions-strip" style="display:none; margin-bottom:1.15rem;"></div>
+
+      <!-- Cuadrícula / Lista de Folders de Trabajo -->
+      <div class="archive-grid" id="archiveGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- ZONA RESERVADA Y APARTADA: LABORATORIO DE BOTONES / FUNCIONES EXTRA -->
+  <footer class="footer-discreet-zone">
+    <span>Portafolio de <strong>Jhoel Horacio Romero Suri</strong> &bull; Configuración guardada en localStorage</span>
+    <button
+      class="lab-reserved-trigger"
+      onclick="toggleExtraLab()"
+      aria-label="Laboratorio de Botones / Funciones Extra"
+    >
+      Laboratorio de Botones / Funciones Extra
+    </button>
+  </footer>
+
+  <!-- PANEL APARTADO DEL LABORATORIO DE BOTONES -->
+  <aside class="extra-lab-drawer" id="extraLabDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+      <div>
+        <h3 style="font-size:1.1rem; color:var(--accent);">Laboratorio de Botones / Funciones Extra</h3>
+        <p style="font-family:var(--font-ui); font-size:0.8rem; color:var(--text-secondary);">
+          Área reservada para crear botones con acciones predefinidas o personalizadas sin alterar la vista principal.
+        </p>
+      </div>
+      <button class="btn btn-sm" onclick="toggleExtraLab()">Cerrar Panel</button>
+    </div>
+
+    <div class="lab-form-grid">
+      <div class="atelier-field">
+        <label>Etiqueta del Botón</label>
+        <input type="text" id="labBtnLabel" class="search-box" style="min-width:0;" placeholder="Ej. Duplicar último" />
+      </div>
+
+      <div class="atelier-field">
+        <label>Función</label>
+        <select id="labBtnAction" class="btn btn-sm" style="width:100%;">
+          <option value="agregar">Agregar nuevo trabajo HTML</option>
+          <option value="renombrar_primero">Renombrar primer trabajo</option>
+          <option value="duplicar_ultimo">Duplicar último trabajo</option>
+          <option value="vista_amplia">Abrir primer trabajo en vista amplia</option>
+          <option value="resetear_nombres">Resetear nombres originales</option>
+          <option value="personalizada">Acción / etiqueta personalizada</option>
+        </select>
+      </div>
+
+      <div class="atelier-field">
+        <label>Valor / Nota Extra</label>
+        <input type="text" id="labBtnExtra" class="search-box" style="min-width:0;" placeholder="Nombre o mensaje opcional" />
+      </div>
+
+      <div class="atelier-field" style="justify-content:flex-end;">
+        <button class="btn btn-sm btn-primary" onclick="addLabButton()">+ Crear Botón</button>
+      </div>
+    </div>
+
+    <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-color);">
+      <span style="font-family:var(--font-ui); font-size:0.76rem; font-weight:600; color:var(--text-secondary);">
+        Botones configurados:
+      </span>
+      <div id="labButtonsList" class="custom-actions-strip"></div>
+
+      <label style="display:inline-flex; align-items:center; gap:0.45rem; margin-top:0.85rem; font-family:var(--font-ui); font-size:0.8rem; cursor:pointer;">
+        <input type="checkbox" id="pinLabBarCheckbox" onchange="togglePinLabBar()" />
+        Mostrar también estos botones en la carpeta principal
+      </label>
+    </div>
+  </aside>
+
+  <!-- PANEL LATERAL DE PERSONALIZACIÓN EDITORIAL EN VIVO -->
+  <aside class="atelier-drawer" id="atelierDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="font-size:1.1rem; color:var(--accent);">Estilo y Personalización</h3>
+      <button class="btn btn-sm" onclick="toggleAtelier()">✕</button>
+    </div>
+
+    <div class="atelier-field">
+      <label>Paleta Editorial Clásica</label>
+      <select id="paletteSelect" class="btn btn-sm" onchange="setPalette(this.value)">
+        <option value="marino-oro">Clásico Marino &amp; Oro</option>
+        <option value="borgoña-editorial">Borgoña Editorial</option>
+        <option value="verde-biblioteca">Verde Biblioteca</option>
+        <option value="terracota-crema">Terracota &amp; Crema</option>
+      </select>
+    </div>
+
+    <div class="atelier-field">
+      <label>Color de Acento Personalizado</label>
+      <div class="palette-row">
+        <button class="palette-chip" style="background:#1B2A4A;" onclick="setCustomAccent('#1B2A4A')" title="Azul Marino"></button>
+        <button class="palette-chip" style="background:#7A2021;" onclick="setCustomAccent('#7A2021')" title="Borgoña"></button>
+        <button class="palette-chip" style="background:#1E4D3B;" onclick="setCustomAccent('#1E4D3B')" title="Verde Bosque"></button>
+        <button class="palette-chip" style="background:#8C3B2B;" onclick="setCustomAccent('#8C3B2B')" title="Terracota"></button>
+        <button class="palette-chip" style="background:#5A3E7A;" onclick="setCustomAccent('#5A3E7A')" title="Ciruela Clásico"></button>
+      </div>
+      <input type="color" id="customAccentInput" value="#1B2A4A" onchange="setCustomAccent(this.value)" style="width:100%; height:32px; border:none; cursor:pointer;" />
+    </div>
+
+    <div class="atelier-field">
+      <label>Tipografía Serif de Títulos</label>
+      <select id="headingFontSelect" class="btn btn-sm" onchange="setHeadingFont(this.value)">
+        <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+        <option value="'Merriweather', Georgia, serif">Merriweather</option>
+        <option value="'Lora', Georgia, serif">Lora</option>
+      </select>
+    </div>
+
+    <div class="atelier-field">
+      <label>Estilo de Folder / Tarjeta</label>
+      <select id="cardStyleSelect" class="btn btn-sm" onchange="setCardStyle(this.value)">
+        <option value="archivador">Archivador con Pestaña</option>
+        <option value="marco-doble">Marco Doble Clásico</option>
+        <option value="limpia">Tarjeta Limpia</option>
+      </select>
+    </div>
+
+    <div class="atelier-field">
+      <label>Espaciado entre Folders</label>
+      <select id="gapSelect" class="btn btn-sm" onchange="setCardGap(this.value)">
+        <option value="0.9rem">Compacto</option>
+        <option value="1.35rem" selected>Clásico</option>
+        <option value="2rem">Amplio</option>
+      </select>
+    </div>
+
+    <div class="atelier-field">
+      <label>Orden de Secciones</label>
+      <button class="btn btn-sm" onclick="toggleSectionOrder()">⇅ Reordenar Secciones</button>
+    </div>
+
+    <div class="atelier-field" style="padding-top:0.5rem; border-top:1px solid var(--border-color);">
+      <label>Exportar / Importar (JSON)</label>
+      <div style="display:flex; gap:0.45rem;">
+        <button class="btn btn-sm" style="flex:1; justify-content:center;" onclick="exportSettingsJson()">⬇ Exportar</button>
+        <label class="btn btn-sm" style="flex:1; justify-content:center; cursor:pointer;">
+          ⬆ Importar
+          <input type="file" accept=".json,application/json" hidden onchange="importSettingsJson(event)" />
+        </label>
+      </div>
+    </div>
+
+    <button class="btn btn-sm" style="color:#b91c1c; margin-top:auto;" onclick="resetPortfolioState()">
+      Restaurar Valores Iniciales
+    </button>
+  </aside>
+
+  <!-- VISOR AISLADO PARA TRABAJOS HTML Y CV JUAN -->
+  <div class="reader-modal" id="readerModal">
+    <div class="reader-sheet">
+      <div class="reader-bar">
+        <div class="reader-bar-title">
+          <span id="readerTitle">Visor</span>
+          <span class="count-pill" id="readerBadge">Aislado</span>
+        </div>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="toggleReaderWide()">⛶ Pantalla Completa</button>
+          <button class="btn btn-sm btn-gold" onclick="toggleFocusMode()">✦ Modo Presentación</button>
+          <button class="btn btn-sm btn-primary" onclick="closeReader()">✕ Cerrar</button>
+        </div>
+      </div>
+      <iframe id="readerFrame" class="reader-frame" sandbox="allow-scripts allow-forms allow-same-origin allow-modals"></iframe>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. TRABAJOS BASE (formulario y formulario 2) Y ESTADO PERSISTENTE
+       ========================================================================== */
+    const STORAGE_KEY = 'jhoel_romero_suri_portafolio_v1';
+
+    const BASE_WORKS = [
+      {
+        id: 'work-formulario',
+        originalName: 'formulario',
+        displayName: 'formulario',
+        filePath: './TRABAJOS HTML/formulario.html',
+        kind: 'base',
+        fallbackHtml: `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>body{font-family:Georgia,serif;background:#FAF7F2;color:#1A1815;padding:2rem}form{max-width:460px;margin:0 auto;background:#FFFDF9;border:1px solid #D8CEBE;padding:1.75rem;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.05)}h2{margin-top:0;color:#1B2A4A;border-bottom:1px solid #D8CEBE;padding-bottom:.5rem}label{display:block;margin-top:1rem;font-family:sans-serif;font-size:.82rem;font-weight:600}input,select,textarea{width:100%;padding:.55rem;margin-top:.3rem;border:1px solid #C8BFA8;border-radius:4px;background:#FAF7F2;box-sizing:border-box}button{margin-top:1.25rem;background:#1B2A4A;color:#fff;border:none;padding:.65rem 1.1rem;border-radius:4px;font-family:sans-serif;font-weight:600;cursor:pointer}</style></head><body><form onsubmit="event.preventDefault();alert('Formulario enviado correctamente')"><h2>formulario</h2><label>Nombre completo</label><input type="text" placeholder="Escribe tu nombre" required><label>Correo electrónico</label><input type="email" placeholder="correo@ejemplo.com" required><label>Observaciones</label><textarea rows="3" placeholder="Detalles adicionales..."></textarea><button type="submit">Enviar registro</button></form></body></html>`
+      },
+      {
+        id: 'work-formulario-2',
+        originalName: 'formulario 2',
+        displayName: 'formulario 2',
+        filePath: './TRABAJOS HTML/formulario 2.html',
+        kind: 'base',
+        fallbackHtml: `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>body{font-family:Georgia,serif;background:#F2ECE1;color:#1A1815;padding:2rem}form{max-width:460px;margin:0 auto;background:#FFFDF9;border:2px solid #7A2021;padding:1.75rem;border-radius:6px}h2{margin-top:0;color:#7A2021}label{display:block;margin-top:1rem;font-family:sans-serif;font-size:.82rem;font-weight:600}input,select{width:100%;padding:.55rem;margin-top:.3rem;border:1px solid #C8BFA8;border-radius:4px;box-sizing:border-box}button{margin-top:1.25rem;background:#7A2021;color:#fff;border:none;padding:.65rem 1.1rem;border-radius:4px;font-family:sans-serif;font-weight:600;cursor:pointer}</style></head><body><form onsubmit="event.preventDefault();alert('Formulario 2 procesado')"><h2>formulario 2</h2><label>Categoría</label><select><option>Proyecto Web</option><option>Práctica HTML</option><option>Documento Técnico</option></select><label>Referencia</label><input type="text" placeholder="Ej. REF-02" required><button type="submit">Guardar formulario 2</button></form></body></html>`
+      }
+    ];
+
+    let portfolioState = {
+      works: JSON.parse(JSON.stringify(BASE_WORKS)),
+      theme: 'light',
+      palette: 'marino-oro',
+      customAccent: null,
+      headingFont: "'Playfair Display', Georgia, serif",
+      cardStyle: 'archivador',
+      cardGap: '1.35rem',
+      reversedSections: false,
+      extraButtons: [],
+      pinLabBar: false
+    };
+
+    function loadPortfolioState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          portfolioState = { ...portfolioState, ...parsed };
+        } catch (err) {
+          console.error('Error al cargar estado:', err);
+        }
+      }
+      applyAppearance();
+      renderArchive();
+      renderLabButtons();
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioState));
+    }
+
+    /* ==========================================================================
+       2. RENDERIZADO DE FOLDERS Y RENOMBRADO PERSISTENTE
+       ========================================================================== */
+    function renderArchive() {
+      const grid = document.getElementById('archiveGrid');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filter = document.getElementById('typeFilter').value;
+
+      const list = portfolioState.works.filter(w => {
+        const matchText =
+          w.displayName.toLowerCase().includes(query) ||
+          w.originalName.toLowerCase().includes(query);
+        const matchType = filter === 'all' || w.kind === filter;
+        return matchText && matchType;
+      });
+
+      document.getElementById('itemsCount').textContent = list.length;
+      grid.innerHTML = '';
+
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="font-family:var(--font-ui); font-size:0.86rem; color:var(--text-secondary);">No hay trabajos que coincidan con el filtro actual.</p>`;
+        return;
+      }
+
+      list.forEach(work => {
+        const renamed = work.displayName !== work.originalName;
+        const card = document.createElement('article');
+        card.className = 'folder-card';
+        card.oncontextmenu = (e) => {
+          e.preventDefault();
+          enableRename(work.id);
+        };
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="dossier-seal">HTML</div>
+            <div class="card-title-wrap">
+              <span
+                class="card-doc-name"
+                id="work-name-${work.id}"
+                ondblclick="enableRename('${work.id}')"
+                onblur="commitRename('${work.id}')"
+                onkeydown="onRenameKey(event, '${work.id}')"
+                title="Doble clic o clic derecho para renombrar"
+              >${escapeHtml(work.displayName)}</span>
+              <span class="card-meta">
+                Fuente original: ${escapeHtml(work.originalName)} ${renamed ? '&bull; Renombrado' : ''}
+              </span>
+            </div>
+          </div>
+
+          <div class="card-footer-actions">
+            <button class="btn btn-sm btn-primary" onclick="openWork('${work.id}')">Abrir</button>
+            <button class="btn btn-sm" onclick="enableRename('${work.id}')">Renombrar</button>
+            ${renamed ? `<button class="btn btn-sm" onclick="restoreWorkName('${work.id}')">Restaurar</button>` : ''}
+            ${work.kind === 'agregado' ? `<button class="btn btn-sm" style="color:#b91c1c;" onclick="removeWork('${work.id}')">Quitar</button>` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function enableRename(id) {
+      const el = document.getElementById(`work-name-${id}`);
+      if (!el) return;
+      el.contentEditable = 'true';
+      el.focus();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function onRenameKey(e, id) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        e.target.blur();
+      } else if (e.key === 'Escape') {
+        renderArchive();
+      }
+    }
+
+    function commitRename(id) {
+      const el = document.getElementById(`work-name-${id}`);
+      if (!el) return;
+      el.contentEditable = 'false';
+      const cleaned = el.textContent.trim();
+      const target = portfolioState.works.find(w => w.id === id);
+      if (target && cleaned) {
+        target.displayName = cleaned;
+        persistState();
+      }
+      renderArchive();
+    }
+
+    function restoreWorkName(id) {
+      const target = portfolioState.works.find(w => w.id === id);
+      if (target) {
+        target.displayName = target.originalName;
+        persistState();
+        renderArchive();
+      }
+    }
+
+    function removeWork(id) {
+      portfolioState.works = portfolioState.works.filter(w => w.id !== id);
+      persistState();
+      renderArchive();
+    }
+
+    /* ==========================================================================
+       3. VISOR AISLADO DE TRABAJOS Y CV JUAN
+       ========================================================================== */
+    async function openWork(id, wide = false) {
+      const work = portfolioState.works.find(w => w.id === id);
+      if (!work) return;
+
+      const modal = document.getElementById('readerModal');
+      const frame = document.getElementById('readerFrame');
+      document.getElementById('readerTitle').textContent = work.displayName;
+
+      frame.removeAttribute('src');
+      frame.removeAttribute('srcdoc');
+
+      if (work.uploadedHtml) {
+        frame.srcdoc = work.uploadedHtml;
+        document.getElementById('readerBadge').textContent = 'Archivo Local';
+      } else if (work.filePath) {
+        try {
+          const res = await fetch(work.filePath);
+          if (!res.ok) throw new Error('Archivo no accesible');
+          const html = await res.text();
+          frame.srcdoc = html;
+          document.getElementById('readerBadge').textContent = work.filePath;
+        } catch {
+          frame.srcdoc = work.fallbackHtml;
+          document.getElementById('readerBadge').textContent = 'Vista Embebida';
+        }
+      }
+
+      modal.classList.add('open');
+      if (wide) modal.classList.add('wide');
+    }
+
+    async function openCVJuan(wide = false) {
+      const modal = document.getElementById('readerModal');
+      const frame = document.getElementById('readerFrame');
+      document.getElementById('readerTitle').textContent = 'CV JUAN';
+      document.getElementById('readerBadge').textContent = 'Documento de Jhoel Horacio Romero Suri';
+
+      frame.removeAttribute('srcdoc');
+      try {
+        const res = await fetch('./CV JUAN.html');
+        if (res.ok) {
+          frame.src = './CV JUAN.html';
+        } else {
+          throw new Error('No encontrado');
+        }
+      } catch {
+        frame.srcdoc = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>body{font-family:Georgia,serif;background:#FAF7F2;color:#1A1815;padding:2.5rem;max-width:720px;margin:0 auto}h1{color:#1B2A4A;border-bottom:1px solid #C8BFA8;padding-bottom:.5rem}p{color:#524B42;line-height:1.6}</style></head><body><h1>CV JUAN</h1><p><strong>Titular:</strong> Jhoel Horacio Romero Suri</p><p>Coloca tu archivo original <code>CV JUAN.html</code> en la misma carpeta que <code>index.html</code> para cargarlo directamente en este visor sin modificar su contenido.</p></body></html>`;
+      }
+
+      modal.classList.add('open');
+      if (wide) modal.classList.add('wide');
+    }
+
+    function closeReader() {
+      const modal = document.getElementById('readerModal');
+      const frame = document.getElementById('readerFrame');
+      modal.classList.remove('open', 'wide');
+      frame.src = 'about:blank';
+    }
+
+    function toggleReaderWide() {
+      document.getElementById('readerModal').classList.toggle('wide');
+    }
+
+    /* ==========================================================================
+       4. CARGA DE ARCHIVOS .HTML LOCALES
+       ========================================================================== */
+    function handleHtmlFiles(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const cleanName = file.name.replace(/\.html?$/i, '');
+          portfolioState.works.push({
+            id: 'work-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            originalName: cleanName,
+            displayName: cleanName,
+            kind: 'agregado',
+            uploadedHtml: e.target.result
+          });
+          persistState();
+          renderArchive();
+        };
+        reader.readAsText(file);
+      });
+      event.target.value = '';
+    }
+
+    /* ==========================================================================
+       5. PERSONALIZACIÓN EDITORIAL, TEMAS, EXPORTAR / IMPORTAR JSON
+       ========================================================================== */
+    function applyAppearance() {
+      document.documentElement.setAttribute('data-theme', portfolioState.theme);
+      document.documentElement.setAttribute('data-palette', portfolioState.palette);
+      document.documentElement.style.setProperty('--font-display', portfolioState.headingFont);
+      document.documentElement.style.setProperty('--card-gap', portfolioState.cardGap);
+      document.documentElement.setAttribute('data-card-style', portfolioState.cardStyle);
+
+      if (portfolioState.customAccent) {
+        document.documentElement.style.setProperty('--accent', portfolioState.customAccent);
+        document.documentElement.style.setProperty('--accent-soft', hexAlpha(portfolioState.customAccent, 0.12));
+        document.getElementById('customAccentInput').value = portfolioState.customAccent;
+      } else {
+        document.documentElement.style.removeProperty('--accent');
+        document.documentElement.style.removeProperty('--accent-soft');
+      }
+
+      document.getElementById('paletteSelect').value = portfolioState.palette;
+      document.getElementById('headingFontSelect').value = portfolioState.headingFont;
+      document.getElementById('cardStyleSelect').value = portfolioState.cardStyle;
+      document.getElementById('gapSelect').value = portfolioState.cardGap;
+      document.getElementById('pinLabBarCheckbox').checked = portfolioState.pinLabBar;
+
+      const stack = document.getElementById('sectionsStack');
+      const hero = stack.querySelector('[data-section="presentacion"]');
+      const works = stack.querySelector('[data-section="trabajos"]');
+      if (portfolioState.reversedSections) {
+        stack.appendChild(hero);
+      } else {
+        stack.appendChild(works);
+      }
+    }
+
+    function toggleTheme() {
+      portfolioState.theme = portfolioState.theme === 'light' ? 'dark' : 'light';
+      persistState();
+      applyAppearance();
+    }
+
+    function setPalette(paletteName) {
+      portfolioState.palette = paletteName;
+      portfolioState.customAccent = null;
+      persistState();
+      applyAppearance();
+    }
+
+    function setCustomAccent(hex) {
+      portfolioState.customAccent = hex;
+      persistState();
+      applyAppearance();
+    }
+
+    function setHeadingFont(font) {
+      portfolioState.headingFont = font;
+      persistState();
+      applyAppearance();
+    }
+
+    function setCardStyle(style) {
+      portfolioState.cardStyle = style;
+      persistState();
+      applyAppearance();
+    }
+
+    function setCardGap(gap) {
+      portfolioState.cardGap = gap;
+      persistState();
+      applyAppearance();
+    }
+
+    function toggleSectionOrder() {
+      portfolioState.reversedSections = !portfolioState.reversedSections;
+      persistState();
+      applyAppearance();
+    }
+
+    function toggleAtelier() {
+      document.getElementById('atelierDrawer').classList.toggle('open');
+    }
+
+    function toggleFocusMode() {
+      document.body.classList.toggle('focus-mode');
+    }
+
+    function exportSettingsJson() {
+      const payload = JSON.stringify(portfolioState, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'portafolio_jhoel_romero_config.json';
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importSettingsJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          portfolioState = { ...portfolioState, ...imported };
+          persistState();
+          applyAppearance();
+          renderArchive();
+          renderLabButtons();
+          alert('Configuración restaurada desde JSON.');
+        } catch {
+          alert('No se pudo leer el archivo JSON.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetPortfolioState() {
+      if (confirm('¿Restaurar toda la configuración y nombres iniciales?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    /* ==========================================================================
+       6. LABORATORIO DE BOTONES / FUNCIONES EXTRA (ÁREA APARTADA)
+       ========================================================================== */
+    function toggleExtraLab() {
+      const drawer = document.getElementById('extraLabDrawer');
+      drawer.classList.toggle('open');
+      if (drawer.classList.contains('open')) {
+        drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function addLabButton() {
+      const label = document.getElementById('labBtnLabel').value.trim();
+      const action = document.getElementById('labBtnAction').value;
+      const extra = document.getElementById('labBtnExtra').value.trim();
+
+      if (!label) {
+        alert('Ingresa una etiqueta para el botón.');
+        return;
+      }
+
+      portfolioState.extraButtons.push({
+        id: 'lab-' + Date.now(),
+        label,
+        action,
+        extra
+      });
+
+      document.getElementById('labBtnLabel').value = '';
+      document.getElementById('labBtnExtra').value = '';
+      persistState();
+      renderLabButtons();
+    }
+
+    function removeLabButton(id) {
+      portfolioState.extraButtons = portfolioState.extraButtons.filter(b => b.id !== id);
+      persistState();
+      renderLabButtons();
+    }
+
+    function togglePinLabBar() {
+      portfolioState.pinLabBar = document.getElementById('pinLabBarCheckbox').checked;
+      persistState();
+      renderLabButtons();
+    }
+
+    function renderLabButtons() {
+      const labList = document.getElementById('labButtonsList');
+      const pinnedBar = document.getElementById('pinnedCustomBar');
+      labList.innerHTML = '';
+      pinnedBar.innerHTML = '';
+
+      portfolioState.extraButtons.forEach(btn => {
+        const chip = document.createElement('span');
+        chip.style.display = 'inline-flex';
+        chip.style.alignItems = 'center';
+        chip.style.gap = '3px';
+
+        const runBtn = document.createElement('button');
+        runBtn.className = 'btn btn-sm btn-primary';
+        runBtn.textContent = btn.label;
+        runBtn.onclick = () => runLabButton(btn);
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn btn-sm';
+        delBtn.textContent = '×';
+        delBtn.title = 'Eliminar botón';
+        delBtn.onclick = () => removeLabButton(btn.id);
+
+        chip.appendChild(runBtn);
+        chip.appendChild(delBtn);
+        labList.appendChild(chip);
+
+        if (portfolioState.pinLabBar) {
+          const barBtn = document.createElement('button');
+          barBtn.className = 'btn btn-sm';
+          barBtn.textContent = btn.label;
+          barBtn.onclick = () => runLabButton(btn);
+          pinnedBar.appendChild(barBtn);
+        }
+      });
+
+      pinnedBar.style.display = (portfolioState.pinLabBar && portfolioState.extraButtons.length > 0) ? 'flex' : 'none';
+    }
+
+    function runLabButton(btn) {
+      switch (btn.action) {
+        case 'agregar': {
+          const base = btn.extra || `trabajo_${portfolioState.works.length + 1}`;
+          portfolioState.works.push({
+            id: 'work-' + Date.now(),
+            originalName: base,
+            displayName: base,
+            kind: 'agregado',
+            uploadedHtml: `<!DOCTYPE html><html lang="es"><body style="font-family:Georgia,serif;padding:2rem;background:#FAF7F2;"><h2>${escapeHtml(base)}</h2><p>Trabajo creado desde el Laboratorio de Botones de Jhoel Horacio Romero Suri.</p></body></html>`
+          });
+          persistState();
+          renderArchive();
+          break;
+        }
+        case 'renombrar_primero': {
+          if (portfolioState.works[0]) enableRename(portfolioState.works[0].id);
+          break;
+        }
+        case 'duplicar_ultimo': {
+          const last = portfolioState.works[portfolioState.works.length - 1];
+          if (last) {
+            portfolioState.works.push({
+              ...last,
+              id: 'work-' + Date.now(),
+              originalName: last.originalName + ' copia',
+              displayName: last.displayName + ' (Copia)',
+              kind: 'agregado'
+            });
+            persistState();
+            renderArchive();
+          }
+          break;
+        }
+        case 'vista_amplia': {
+          if (portfolioState.works[0]) openWork(portfolioState.works[0].id, true);
+          break;
+        }
+        case 'resetear_nombres': {
+          portfolioState.works.forEach(w => { w.displayName = w.originalName; });
+          persistState();
+          renderArchive();
+          break;
+        }
+        case 'personalizada': {
+          alert(btn.extra || `Función ejecutada: ${btn.label}`);
+          break;
+        }
+      }
+    }
+
+    /* ==========================================================================
+       7. UTILIDADES
+       ========================================================================== */
+    function hexAlpha(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    loadPortfolioState();
+  </script>
+</body>
+</html>
